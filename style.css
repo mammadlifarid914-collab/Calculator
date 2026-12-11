@@ -1,0 +1,108 @@
+ 
+:root, [data-theme="1"] {             
+  --bg: #2a3042;  --panel: #222735; --screen: #1a1e2b; --screen-text: #f1eee8;
+  --muted: #9aa3bd; --label: #e8e5df;
+  --key: #ddd7cc; --key-text: #333a4c; --key-edge: #a39b8e;
+  --fn: #56658f;  --fn-text: #ffffff; --fn-edge: #3a4670;
+  --eq: #c75a45;  --eq-text: #ffffff; --eq-edge: #8e3e2f;
+  --track: #1a1e2b; --thumb: #c75a45;
+}
+[data-theme="2"] {                   
+  --bg: #e6e3dd;  --panel: #d5d1c9; --screen: #f3f1ed; --screen-text: #34332f;
+  --muted: #7b776e; --label: #34332f;
+  --key: #f6f4f0; --key-text: #3a3935; --key-edge: #b3aea3;
+  --fn: #3d7a76;  --fn-text: #ffffff; --fn-edge: #2b5855;
+  --eq: #b8651f;  --eq-text: #ffffff; --eq-edge: #8a4912;
+  --track: #cbc7bf; --thumb: #b8651f;
+}
+[data-theme="3"] {                
+  --bg: #1f2b27;  --panel: #18221f; --screen: #121a18; --screen-text: #e8f0ea;
+  --muted: #7f968a; --label: #dfe9e2;
+  --key: #31423c; --key-text: #e3ece6; --key-edge: #1a2521;
+  --fn: #4e6d5f;  --fn-text: #ffffff; --fn-edge: #34493f;
+  --eq: #d9a441;  --eq-text: #231c0a; --eq-edge: #9b7424;
+  --track: #121a18; --thumb: #d9a441;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh; min-height: 100dvh;
+  display: grid; place-items: center;
+  padding: 1.5rem 1rem;
+  background: var(--bg); color: var(--label);
+  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  transition: background .3s, color .3s;
+}
+
+.calc { width: 100%; max-width: 34rem; }
+
+ 
+.top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1.5rem; }
+.logo { font-size: 1.9rem; font-weight: 800; letter-spacing: -.02em; }
+.theme { display: flex; align-items: center; gap: 1rem; font-size: .8rem; font-weight: 700; }
+.switch { display: flex; flex-direction: column; gap: .3rem; }
+.nums { display: grid; grid-template-columns: repeat(3, 1.6rem); text-align: center; font-size: .75rem; }
+.track {
+  position: relative; display: grid; grid-template-columns: repeat(3, 1.6rem);
+  height: 1.6rem; border-radius: 1rem; background: var(--track); transition: background .3s;
+}
+.track button { background: none; border: 0; cursor: pointer; border-radius: 1rem; z-index: 1; }
+.thumb {
+  position: absolute; top: .3rem; left: .3rem; width: 1rem; height: 1rem; border-radius: 50%;
+  background: var(--thumb); transition: transform .25s, background .3s; pointer-events: none;
+}
+[data-theme="2"] .thumb { transform: translateX(1.6rem); }
+[data-theme="3"] .thumb { transform: translateX(3.2rem); }
+
+ 
+.screen {
+  background: var(--screen); color: var(--screen-text);
+  border-radius: .8rem; padding: 1rem 1.6rem 1.2rem; margin-bottom: 1.5rem;
+  text-align: right; transition: background .3s, color .3s;
+}
+.history { min-height: 1.4rem; font-size: 1rem; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; }
+.display {
+  font-size: 3.2rem; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden;
+}
+
+ 
+.keys {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem;
+  background: var(--panel); padding: 1.8rem; border-radius: .8rem; transition: background .3s;
+}
+.key {
+  height: 4rem; border: 0; border-radius: .6rem; cursor: pointer;
+  font: inherit; font-size: 1.9rem; font-weight: 800;
+  background: var(--key); color: var(--key-text);
+  box-shadow: 0 4px 0 var(--key-edge);
+  transition: transform .08s, box-shadow .08s, filter .15s, background .3s, color .3s;
+}
+.key:hover { filter: brightness(1.07); }
+.key:active, .key.pressed { transform: translateY(3px); box-shadow: 0 1px 0 var(--key-edge); }
+.key.fn { background: var(--fn); color: var(--fn-text); box-shadow: 0 4px 0 var(--fn-edge); font-size: 1.4rem; }
+.key.fn:active, .key.fn.pressed { box-shadow: 0 1px 0 var(--fn-edge); }
+.key.eq { background: var(--eq); color: var(--eq-text); box-shadow: 0 4px 0 var(--eq-edge); }
+.key.eq:active, .key.eq.pressed { box-shadow: 0 1px 0 var(--eq-edge); }
+.key.wide { grid-column: span 2; }
+.key:focus-visible, .track button:focus-visible { outline: 3px solid var(--thumb); outline-offset: 3px; }
+
+ 
+@media (max-width: 600px) {
+  body { align-items: start; padding: 1.2rem .9rem; }
+  .calc { max-width: 24rem; margin-inline: auto; }
+  .top { margin-bottom: 1.1rem; }
+  .logo { font-size: 1.5rem; }
+  .screen { padding: .8rem 1.2rem 1rem; margin-bottom: 1.1rem; }
+  .history { font-size: .85rem; min-height: 1.2rem; }
+  .display { font-size: 2.4rem; }
+  .keys { gap: .8rem; padding: 1.2rem; }
+  .key { height: 3.3rem; font-size: 1.6rem; box-shadow: 0 3px 0 var(--key-edge); }
+  .key.fn { font-size: 1.1rem; box-shadow: 0 3px 0 var(--fn-edge); }
+  .key.eq { box-shadow: 0 3px 0 var(--eq-edge); }
+}
+@media (max-width: 360px) {
+  .keys { gap: .6rem; padding: 1rem; }
+  .display { font-size: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="az" data-theme="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulyator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="calc">
+    <header class="top">
+      <div class="logo">calc</div>
+      <div class="theme">
+        <span>Tema</span>
+        <div class="switch">
+          <div class="nums" aria-hidden="true"><span>1</span><span>2</span><span>3</span></div>
+          <div class="track" role="radiogroup" aria-label="Tema seçimi">
+            <button type="button" role="radio" aria-label="Tema 1" data-theme-btn="1"></button>
+            <button type="button" role="radio" aria-label="Tema 2" data-theme-btn="2"></button>
+            <button type="button" role="radio" aria-label="Tema 3" data-theme-btn="3"></button>
+            <span class="thumb"></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="screen" aria-live="polite">
+      <div class="history" id="history"></div>
+      <div class="display" id="display">0</div>
+    </section>
+
+    <section class="keys" id="keys">
+      <button class="key" data-num="7">7</button>
+      <button class="key" data-num="8">8</button>
+      <button class="key" data-num="9">9</button>
+      <button class="key fn" data-action="del">DEL</button>
+
+      <button class="key" data-num="4">4</button>
+      <button class="key" data-num="5">5</button>
+      <button class="key" data-num="6">6</button>
+      <button class="key" data-op="+">+</button>
+
+      <button class="key" data-num="1">1</button>
+      <button class="key" data-num="2">2</button>
+      <button class="key" data-num="3">3</button>
+      <button class="key" data-op="-">−</button>
+
+      <button class="key" data-action="dot">.</button>
+      <button class="key" data-num="0">0</button>
+      <button class="key" data-op="/">÷</button>
+      <button class="key" data-op="*">×</button>
+
+      <button class="key fn wide" data-action="reset">RESET</button>
+      <button class="key eq wide" data-action="equals">=</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
